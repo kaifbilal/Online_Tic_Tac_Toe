@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe Arena</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="layout">
+        <section class="panel lobby-panel">
+            <div class="panel-header">
+                <h1>Tic Tac Toe Arena</h1>
+                <p>Connect with another player, create or join a room, then play a smooth round below.</p>
+            </div>
+
+            <div class="status-card">
+                <div class="status-row">
+                    <div class="status-text" id="client-id">Client ID: Not connected</div>
+                    <div id="indicator" class="status-dot" aria-label="Client connection status"></div>
+                </div>
+                <div class="status-row">
+                    <div class="status-text" id="game-id">Game ID: Not in a game</div>
+                    <div id="game-indicator" class="status-dot" aria-label="Game room status"></div>
+                </div>
+            </div>
+
+            <div class="control-grid">
+                <button id="connect" class="btn btn-primary">Connect</button>
+                <button id="disconnect" class="btn btn-secondary">Disconnect</button>
+                <button id="create-game" class="btn btn-accent">Create Game</button>
+                <button id="join-game" class="btn btn-secondary">Join Game</button>
+            </div>
+
+            <label for="game-id-input" class="input-label">Join By Game ID</label>
+            <input type="text" id="game-id-input" placeholder="Paste Game ID here">
+
+            <div class="players-wrap">
+                <div class="players-head">
+                    <h2>Room Players</h2>
+                    <p id="room-status">Waiting for players...</p>
+                </div>
+                <div id="divPlayers" class="players-list"></div>
+            </div>
+        </section>
+
+        <section class="panel game-panel">
+            <div class="game-top">
+                <h2>Game Board</h2>
+                <p id="game-status">Press Start Round to begin.</p>
+            </div>
+
+            <div class="game-controls">
+                <button id="start-local-game" class="btn btn-primary">Start Round</button>
+                <button id="reset-local-game" class="btn btn-secondary">Reset Round</button>
+                <button id="reset-score" class="btn btn-accent">Reset Score</button>
+            </div>
+
+            <div class="board" id="board" aria-label="Tic Tac Toe Board">
+                <button class="cell" data-index="0" aria-label="cell 1"></button>
+                <button class="cell" data-index="1" aria-label="cell 2"></button>
+                <button class="cell" data-index="2" aria-label="cell 3"></button>
+                <button class="cell" data-index="3" aria-label="cell 4"></button>
+                <button class="cell" data-index="4" aria-label="cell 5"></button>
+                <button class="cell" data-index="5" aria-label="cell 6"></button>
+                <button class="cell" data-index="6" aria-label="cell 7"></button>
+                <button class="cell" data-index="7" aria-label="cell 8"></button>
+                <button class="cell" data-index="8" aria-label="cell 9"></button>
+            </div>
+
+            <div class="scoreboard">
+                <div class="score-item">
+                    <div class="score-label">X Wins</div>
+                    <div class="score-value" id="score-x">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">O Wins</div>
+                    <div class="score-value" id="score-o">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">Draws</div>
+                    <div class="score-value" id="score-draw">0</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts.js"></script>
+    <script type="module" src="client.js"></script>
+</body>
+</html>
