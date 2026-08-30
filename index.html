@@ -3,81 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe Arena</title>
+    <title>Tic Tac Toe Arena | Real-Time Multiplayer</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
     <main class="layout">
+        <!-- Lobby Panel -->
         <section class="panel lobby-panel">
             <div class="panel-header">
                 <h1>Tic Tac Toe Arena</h1>
-                <p>Connect with another player, create or join a room, then play a smooth round below.</p>
+                <p>Real-time multiplayer powered by WebSockets. Create a room, share the ID, and play smoothly.</p>
             </div>
 
             <div class="status-card">
                 <div class="status-row">
-                    <div class="status-text" id="client-id">Client ID: Not connected</div>
-                    <div id="indicator" class="status-dot" aria-label="Client connection status"></div>
+                    <div class="status-info">
+                        <span class="status-label">Network Status</span>
+                        <div class="status-text" id="client-id">Client ID: Not connected</div>
+                    </div>
+                    <div id="indicator" class="status-dot" title="Connection status" aria-label="Client connection status"></div>
                 </div>
                 <div class="status-row">
-                    <div class="status-text" id="game-id">Game ID: Not in a game</div>
-                    <div id="game-indicator" class="status-dot" aria-label="Game room status"></div>
+                    <div class="status-info">
+                        <span class="status-label">Room Status</span>
+                        <div class="status-text" id="game-id">Game ID: Not in a game</div>
+                    </div>
+                    <div id="game-indicator" class="status-dot" title="Game room status" aria-label="Game room status"></div>
                 </div>
             </div>
 
             <div class="control-grid">
-                <button id="connect" class="btn btn-primary">Connect</button>
-                <button id="disconnect" class="btn btn-secondary">Disconnect</button>
-                <button id="create-game" class="btn btn-accent">Create Game</button>
-                <button id="join-game" class="btn btn-secondary">Join Game</button>
+                <button id="connect" class="btn btn-primary" title="Connect to server">Connect</button>
+                <button id="disconnect" class="btn btn-secondary" title="Disconnect from server">Disconnect</button>
+                <button id="create-game" class="btn btn-accent" title="Create a new game room">Create Room</button>
+                <button id="leave-game" class="btn btn-outline" title="Leave current room" disabled>Leave Room</button>
             </div>
 
-            <label for="game-id-input" class="input-label">Join By Game ID</label>
-            <input type="text" id="game-id-input" placeholder="Paste Game ID here">
+            <div class="join-section">
+                <label for="game-id-input" class="input-label">Join Room by ID</label>
+                <div class="join-input-group">
+                    <input type="text" id="game-id-input" placeholder="Enter 8-character Game ID" autocomplete="off" spellcheck="false">
+                    <button id="join-game" class="btn btn-primary">Join</button>
+                    <button id="copy-game-id" class="btn btn-secondary btn-icon" title="Copy Game ID" aria-label="Copy Game ID">📋 Copy</button>
+                </div>
+            </div>
 
             <div class="players-wrap">
                 <div class="players-head">
                     <h2>Room Players</h2>
-                    <p id="room-status">Waiting for players...</p>
+                    <p id="room-status">Not connected</p>
                 </div>
-                <div id="divPlayers" class="players-list"></div>
+                <div id="divPlayers" class="players-list">
+                    <div class="player-empty">No players in room</div>
+                </div>
             </div>
         </section>
 
+        <!-- Game Panel -->
         <section class="panel game-panel">
             <div class="game-top">
-                <h2>Game Board</h2>
-                <p id="game-status">Press Start Round to begin.</p>
+                <div class="game-heading-row">
+                    <h2>Game Arena</h2>
+                    <div id="turn-badge" class="turn-badge hidden">Your Turn</div>
+                </div>
+                <p id="game-status">Connect and join a room to play.</p>
             </div>
 
             <div class="game-controls">
-                <button id="start-local-game" class="btn btn-primary">Start Round</button>
-                <button id="reset-local-game" class="btn btn-secondary">Reset Round</button>
-                <button id="reset-score" class="btn btn-accent">Reset Score</button>
+                <button id="start-local-game" class="btn btn-primary" disabled>Start Round</button>
+                <button id="reset-local-game" class="btn btn-secondary" disabled>Reset Board</button>
+                <button id="reset-score" class="btn btn-accent" disabled>Reset Scores</button>
             </div>
 
             <div class="board" id="board" aria-label="Tic Tac Toe Board">
-                <button class="cell" data-index="0" aria-label="cell 1"></button>
-                <button class="cell" data-index="1" aria-label="cell 2"></button>
-                <button class="cell" data-index="2" aria-label="cell 3"></button>
-                <button class="cell" data-index="3" aria-label="cell 4"></button>
-                <button class="cell" data-index="4" aria-label="cell 5"></button>
-                <button class="cell" data-index="5" aria-label="cell 6"></button>
-                <button class="cell" data-index="6" aria-label="cell 7"></button>
-                <button class="cell" data-index="7" aria-label="cell 8"></button>
-                <button class="cell" data-index="8" aria-label="cell 9"></button>
+                <button class="cell" data-index="0" aria-label="Top Left" disabled></button>
+                <button class="cell" data-index="1" aria-label="Top Center" disabled></button>
+                <button class="cell" data-index="2" aria-label="Top Right" disabled></button>
+                <button class="cell" data-index="3" aria-label="Middle Left" disabled></button>
+                <button class="cell" data-index="4" aria-label="Center" disabled></button>
+                <button class="cell" data-index="5" aria-label="Middle Right" disabled></button>
+                <button class="cell" data-index="6" aria-label="Bottom Left" disabled></button>
+                <button class="cell" data-index="7" aria-label="Bottom Center" disabled></button>
+                <button class="cell" data-index="8" aria-label="Bottom Right" disabled></button>
             </div>
 
             <div class="scoreboard">
-                <div class="score-item">
-                    <div class="score-label">X Wins</div>
+                <div class="score-item score-x-card">
+                    <div class="score-label">Player X</div>
                     <div class="score-value" id="score-x">0</div>
                 </div>
-                <div class="score-item">
-                    <div class="score-label">O Wins</div>
+                <div class="score-item score-o-card">
+                    <div class="score-label">Player O</div>
                     <div class="score-value" id="score-o">0</div>
                 </div>
-                <div class="score-item">
+                <div class="score-item score-draw-card">
                     <div class="score-label">Draws</div>
                     <div class="score-value" id="score-draw">0</div>
                 </div>
@@ -85,7 +106,7 @@
         </section>
     </main>
 
+    <script src="client.js"></script>
     <script src="scripts.js"></script>
-    <script type="module" src="client.js"></script>
 </body>
 </html>
